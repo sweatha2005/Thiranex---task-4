@@ -1,0 +1,2 @@
+import { Link } from 'react-router-dom'
+export default function PostCard({ post }) { return <Link className="post-card" to={`/post/${post.slug || post._id}`}><span className="eyebrow">{post.tags?.[0] || 'field notes'}</span><h3>{post.title}</h3><p>{post.excerpt || `${post.content.slice(0, 120)}...`}</p><div className="meta"><span>By {post.author?.username || 'Inkwell author'}</span><span>{new Date(post.createdAt).toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' })}</span></div></Link> }
